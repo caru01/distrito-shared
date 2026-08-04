@@ -1,0 +1,16 @@
+{
+  "name": "@distrito/shared-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "dependencies": {
+    "@googlemaps/js-api-loader": "^2.1.1"
+  },
+  "peerDependencies": {
+    "lucide-react": "^0.260.0",
+    "react": "^18.2.0"
+  }
+}
