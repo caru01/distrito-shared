@@ -1,6 +1,6 @@
 # Distrito Shared UI
 
-Componentes compartidos por la tienda pública y el panel administrativo.
+Contratos visuales y funcionales compartidos por tienda, ERP y Delivery.
 
 ## Dirección de entrega
 
@@ -31,6 +31,35 @@ administrativo para todos los domiciliarios. El componente dibuja:
 
 La API sigue siendo la fuente de las coordenadas. El componente no consulta la
 base de datos, no guarda claves y no decide estados de negocio.
+
+## Mensajes, estados y alertas
+
+- `orderMessages.js` construye los mensajes de pedido nuevo y pedido listo para
+  recoger, normaliza el teléfono y aplica `encodeURIComponent` una sola vez. Los
+  emojis se declaran mediante puntos de código Unicode, el texto se normaliza a
+  NFC y se descartan unidades UTF-16 inválidas antes de abrir WhatsApp; así el
+  mensaje no depende de la codificación del editor o del servidor de archivos.
+  La misma función de `unicode.js` se aplica a cada cadena del payload enviado por
+  WhatsApp Cloud API, incluidas plantillas y respuestas del CRM.
+- `orderFlow.js` define las líneas de tiempo, nombres cortos, descripción, tono y
+  color semántico. Admin, Dashboard, Delivery y seguimiento no mantienen tablas
+  visuales paralelas.
+- `notifications.js` define idiomas, estilos de voz, frases operativas y el patrón
+  de audio/vibración reutilizado por Admin y Delivery.
+
+Las preferencias provienen de PostgreSQL. `speechSynthesis` elige la voz instalada
+que mejor coincide; por eso el nombre exacto puede variar entre Android, iOS,
+Windows y macOS.
+
+| Valor persistido | Nombre visible | Color |
+| --- | --- | --- |
+| `Nuevo` | Recibido | Azul |
+| `En preparación` | En cocina | Naranja |
+| `Listo` | Listo para despacho / recoger | Cian |
+| `En camino` | En reparto | Dorado |
+| `Entregado` | Entregado | Verde |
+| `Pendiente Pago` | Pago pendiente | Violeta |
+| `Cancelado` | Cancelado | Rojo |
 
 ## Configuración de Google Cloud
 
