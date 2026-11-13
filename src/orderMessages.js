@@ -106,6 +106,9 @@ export function buildNewOrderWhatsAppMessage({
   items.forEach((item) => {
     const quantity = Number(item.quantity || item.qty || 1);
     lines.push(`\u2022 ${quantity}x ${item.title || item.name || 'Producto'} \u2014 ${formatCop(Number(item.price || 0) * quantity)}`);
+    if (item.notes && String(item.notes).trim()) {
+      lines.push(`   _Nota: ${String(item.notes).trim()}_`);
+    }
   });
   if (customer.comment) lines.push(`*Comentarios:* ${customer.comment}`);
   lines.push('', ...paymentLines({
